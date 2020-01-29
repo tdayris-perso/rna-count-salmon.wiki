@@ -1,88 +1,97 @@
 # Configuration
 
-## The general config file (yaml)
+Two configuration files are required for this pipeline:
 
-This is a [yaml](https://en.wikipedia.org/wiki/YAML) file. It could also be [json](https://en.wikipedia.org/wiki/JSON) formatted, however its name must not be changed. Yaml format has been preferred since
-users requested a more human readable configuration file to write.
+- `config.yaml` contains command line arguments, reference paths, and system options. This is a [yaml](https://en.wikipedia.org/wiki/YAML) file.
+- `design.tsv` contains sample's identifiers and paths.
 
-Note that the scripts `prepare_config.py` creates a custom configuration file from command line. Try it!
+We suggest that you use provided scripts to build them, and then modify them if needed. Most of the time, these scripts will be enough for you. However, if you want to, you can build them manually: every single part of these files are described below.
 
-This configuration file contains the following sections (in any orders):
+## Automatic configuration building
 
-### ref
+### `config.yaml`
 
-This is a very simple section: two values with evident significations. We need two paths, one to the fasta formatted genome sequence, and one other to the gtf formatted genome annotation. By GTF formatted, I mean GTF. No GFF, no GFF3, no GFF2, no GTF.gz, no GTF.bz2, nothing else than GTF. The same goes with the fasta file.
+Use `prepare_config.py` located in the folder `scripts` to automatically build the `config.yaml` file. It is a command line interfaced python 3 script, which you'll be able to run as soon as you activated the provided conda environment.
 
-Example:
+```{sh}
+# Activate conda environment
+conda activate rna-count-salmon
+
+# Get help about command line arguments
+python3 /path/to/rna-count-salmon/scripts/prepare_config.py -h
+```
+
+Please find below some usage examples:
+
+```{sh}
+# Whole pipeline
+python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa
+
+# No quality controls, only quantification
+python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa --no-fastqc --no-multiqc
+
+# Whole pipeline, verbose mode activated
+python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa -v
+```
+
+### `design.tsv`
+
+Use `prepare_design.py` located in the folder `scripts` to automatically build the `design.tsv` file. It is a command line interfaced python 3 script, which you'll be able to run as soon as you activated the provided conda environment.
+
+```{sh}
+# Activate conda environment
+conda activate rna-count-salmon
+
+# Get help about command line arguments
+python3 /path/to/rna-count-salmon/scripts/prepare_design.py -h
+```
+
+Please find below some usage examples:
+
+```{sh}
+# Single ended reads example:
+python3.7 /path/to/rna-count-salmon/scripts/prepare_design.py tests/reads --single
+
+# Paired-end libary example:
+python3.7 /path/to/rna-count-salmon/scripts/prepare_design.py tests/reads
+
+# Search in fastq files sub-directories:
+python3.7 /path/to/rna-count-salmon/scripts/prepare_design.py tests --recursive
+```
+
+## Detailed content of the `config.yaml`
+
+This is a [yaml](https://en.wikipedia.org/wiki/YAML) file. The following keys are required (in any order):
+
 ```{yaml}
-ref:
-  fasta: path/to/fasta.fa
-  gtf: /path/to/gtf.gtf
-```
-
-These paths can be either relative or absolute.
-
-### params
-
-This section contains additional command line arguments. One for all, **do not try to modify threading options** here. Do not try to modify  neither logging, nor temporary directories. These options are al
-ready handled.
-
-We have the following values:
-
-copy_extra: Extra parameters for bash cp
-salmon_index_extra: Extra parameters for kallisto index rule
-salmon_quant_extra: Extra parameters for kallisto quant rule
-
-Example:
-```{yaml}
-params:
-  copy_extra: --parents --verbose
-  libType: ISF
-  salmon_index_extra: \-\-kmerLen 5
-  salmon_quant_extra: \-\-noBiasLengthThreshold \-\-minAssignedFrags 1 \-\-noEffectiveLengthCorrection
-    \-\-noLengthCorrection \-\-fasterMapping \-\-noFragLengthDist \-\-allowDovetail
-    \-\-numPreAuxModelSamples 0 \-\-numAuxModelSamples 0
-```
-
-### workflow
-
-This section is used to activate or deactivate sections of the pipeline. In fact, if you just want to quantify and no quality control (you may have done them aside of the [rna-count-salmon](https://github.com/gustaveroussy/rna-count-salmon) pipeline), then turn these flag to `false` instead of `true`.
-
-Warning, it is case sensitive!
-
-Example:
-```
-workflow:
-  fastqc: true
-  multiqc: true
-  aggregate: true
-```
-
-### General
-
-The following parameters do not belong to any section, let them be at the top level of the yaml file:
-
-design: The path to the design file
-workdir: The path to the working directory
-threads: The maximum number of threads used
-singularity_docker_image: The image used within singularity
-cold_storage: A list of cold storage mount points
-
-Example:
-```
-design: design.tsv
-workdir: .
-threads: 1
-singularity_docker_image: docker://continuumio/miniconda3:4.4.10
+# As simple key: value
+design: /path/to/design_file.tsv (string)
+workdir: /path/to/workdir (string)
+threads: maximum number of threads (integer)
+singularity_docker_image: name of a docker/singularity image (string)
+# As key: list of values
 cold_storage:
-  - /media
+  - /path/to/cold_storage1 (string)
+  - /path/to/cold_storage2 (string)
+  ...
+# As key: key: value
+ref
+  fasta: /path/to/fasta_file.fa (string)
+  gtf: /path/to/gtf_file.gtf (string)
+params:
+  copy_extra:[ extra parameters](https://ss64.com/bash/cp.html) for bash `cp` (string)
+  libType: Salmon's [library type](https://salmon.readthedocs.io/en/latest/library_type.html)
+  salmon_index_extra: salmon index [optional parameters](https://salmon.readthedocs.io/en/latest/salmon.html#preparing-transcriptome-indices-mapping-based-mode) (string)
+  salmon_quant_extra: salmon quant [optional parameters](https://salmon.readthedocs.io/en/latest/salmon.html#quantifying-in-mapping-based-mode) (string)
+workflow
+  fastqc: weather to run fastqc or not (boolean)
+  multiqc: weather to run multiqc or not (boolean)
+  aggregate: weather to aggregate counts of all samples into a single table (boolean)
 ```
-
-### Conclusion
 
 A complete config.yaml file would look like this:
 
-```
+```{yaml}
 design: design.tsv
 workdir: .
 threads: 1
@@ -105,13 +114,10 @@ params:
     \-\-numPreAuxModelSamples 0 \-\-numAuxModelSamples 0
 ```
 
-Remember, there is a python script here to build this file from command line!
+## Detailed content of the `design.tsv`
 
-## The design file (tsv)
 
-At this stage, we need a [TSV](https://en.wikipedia.org/wiki/Tab-separated_values) file describing our analysis.
-
-Note that the script `prepare_design.py` tries to creates this file for you. Due to the very wide range of sample naming conventions, this script may not produce expected results: it relies on alphabetical order to gather *fastq pairs*.
+This is a [TSV](https://en.wikipedia.org/wiki/Tab-separated_values) file describing our analysis. The column order is not relevant. If you want to build it manually, use your favorite tabular-file editor.
 
 It must contain the following columns:
 
@@ -123,4 +129,10 @@ The optional columns are:
 * Downstream_file: path to downstream fastq files (usually your R2 in paired-end libraries)
 * Any other information
 
-Remember, there is a python script here to build this file from command line!
+
+An paired-end miniamal-example would be:
+
+| Sample_id | Upstream_file    | Downstream_file  |
+|:----------|:-----------------|:-----------------|
+| Sample 1  | /path/to/1.R1.fq | /path/to/1.R2.fq |
+| Sample 2  | /path/to/2.R1.fq | /path/to/2.R2.fq |

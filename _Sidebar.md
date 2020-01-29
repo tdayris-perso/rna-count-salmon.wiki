@@ -10,8 +10,6 @@
 [Usage](https://github.com/tdayris-perso/rna-count-salmon/wiki/Usage)
 
 [Configuration](https://github.com/tdayris-perso/rna-count-salmon/wiki/Cofiguration_files)
-  * [config.yaml](https://github.com/tdayris-perso/rna-count-salmon/wiki/Cofiguration_files#configuration)
-  * [design.tsv](https://github.com/tdayris-perso/rna-count-salmon/wiki/Cofiguration_files#the-design-file-tsv)
 
 [Bibliography](https://github.com/tdayris-perso/rna-count-salmon/wiki/Pipeline_Content)
   * [Tools](https://github.com/tdayris-perso/rna-count-salmon/wiki/Pipeline_Content#pipeline-content)
