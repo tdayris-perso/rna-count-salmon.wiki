@@ -43,4 +43,13 @@ snakemake --cluster " qsub -l walltime=00:{resources.time_min}:00,nodes=1:ppn={t
 In addition to the previous arguments, one might want to use this pipeline on a Slurm cluster.
 
 ```{sh}
-snakemake--cluster " sbatch --mem={resources.mem_mb}M --cpus-per-task={threads} --time={resources.time_min} " --use-conda --singularity --reason --printshellcmds --jobs 20  --restart-times 3
+snakemake --cluster " sbatch --mem={resources.mem_mb}M --cpus-per-task={threads} --time={resources.time_min} " --use-conda --singularity --reason --printshellcmds --jobs 20  --restart-times 3
+```
+
+## Profiles
+
+Use the Snakemake profiles if you have one that suits you:
+
+```{sh}
+snakemake --profile <your_profile>
+```

@@ -24,13 +24,13 @@ This file contains multiple graphs which will be described one after each other 
 
 With basic statistics you can see a table containing the following:
 
-* **Filename**: the name of the fastq file analyzed bu FastQC.
-* **File type**: the type of file analyzed by FastQC. Usually, this will be "Conventional base calls".
-* **Encoding**: the [encoding](https://en.wikipedia.org/wiki/FASTQ_format#Encoding) (a.k.a the method) used by the sequencer to write down quality metrics in the fastq file. Usually, this will be: "Sanger / Illumina 1.9".
-* **Total Sequences**: the total number of reads sequenced. If this number is below your expectetions toward the sequencing platform, please contact both your bioinformatician and the sequencing platform.
-* **Sequences flagged as poor quality**: Number of reads that were discarded. Usually, this will be 0 or very low.
-* **Sequence length**: the length of the sequenced reads. If this number does not match with your expectations, please contact both your bioinformatician and the sequencing platform.
-* **%GC**: the percentage of [Guanine (G)](https://en.wikipedia.org/wiki/Guanine) and [Cytosine (C)](https://en.wikipedia.org/wiki/Cytosine) in your sequenced reads. For humans, this is likely to be between 45% and 55%. For mice, this is usually a little below: 42% to 52%. If this value is far over, or far below this number, and your do not understand why, then contact both your bioinformatician and the sequencing platform.
+    * **Filename**: the name of the fastq file analyzed bu FastQC.
+    * **File type**: the type of file analyzed by FastQC. Usually, this will be "Conventional base calls".
+    * **Encoding**: the [encoding](https://en.wikipedia.org/wiki/FASTQ_format#Encoding) (a.k.a the method) used by the sequencer to write down quality metrics in the fastq file. Usually, this will be: "Sanger / Illumina 1.9".
+    * **Total Sequences**: the total number of reads sequenced. If this number is below your expectetions toward the sequencing platform, please contact both your bioinformatician and the sequencing platform.
+    * **Sequences flagged as poor quality**: Number of reads that were discarded. Usually, this will be 0 or very low.
+    * **Sequence length**: the length of the sequenced reads. If this number does not match with your expectations, please contact both your bioinformatician and the sequencing platform.
+    * **%GC**: the percentage of [Guanine (G)](https://en.wikipedia.org/wiki/Guanine) and [Cytosine (C)](https://en.wikipedia.org/wiki/Cytosine) in your sequenced reads. For humans, this is likely to be between 45% and 55%. For mice, this is usually a little below: 42% to 52%. If this value is far over, or far below this number, and your do not understand why, then contact both your bioinformatician and the sequencing platform.
 
 ### Per base sequence quality
 
@@ -50,21 +50,21 @@ When a sequencer sequences a base, it attributes a quality on each measurement. 
 
 You can see in the background, three colored areas:
 
-* **green**: with Phred scores over 28, the best ones
-* **orange**: with Phred scores over 20, the fair ones
-* **red**: with Phred scores below 20, the worst ones
+    * **green**: with Phred scores over 28, the best ones
+    * **orange**: with Phred scores over 20, the fair ones
+    * **red**: with Phred scores below 20, the worst ones
 
 On the graph, you should see:
 
-* **Yellow boxplots**: The [quartiles](https://en.wikipedia.org/wiki/Quartile) of the distribution of the qualities over your reads at a given position.
-* **Black moustaches**: The [deciles](https://en.wikipedia.org/wiki/Decile) of the distribution of the qualities over your reads at a given position.
-* **Red line**: The mean quality of the distribution of the qualities over your reads at a given position.
-* **Blue line**: The general mean of the quality of your reads
+    * **Yellow boxplots**: The [quartiles](https://en.wikipedia.org/wiki/Quartile) of the distribution of the qualities over your reads at a given position.
+    * **Black moustaches**: The [deciles](https://en.wikipedia.org/wiki/Decile) of the distribution of the qualities over your reads at a given position.
+    * **Red line**: The mean quality of the distribution of the qualities over your reads at a given position.
+    * **Blue line**: The general mean of the quality of your reads
 
 In RNA-Seq, quality scores usually are lower in two sections:
 
-* *The first ten to fifteen bases on the read*: This is due to the (not-so) random priming used to keep your reads on your tile. Thermodynamically, all your reads will not hybridize as quick and as well as every other ones. This is what causes this lower Phred call.
-* *The last bases of your read*: The longer the DNA polymerase keeps adding nucleotides, the higher is the probability that it will include wrong bases. Thus it also has higher probability to stop polymerizing. This leads to a lower Phred call. The longer your reads are, the stronger this effect will be. Usually, with 75bp long reads, your are likely to barely see this effect. With 250bp long reads, the effect will be clearly present.
+    * *The first ten to fifteen bases on the read*: This is due to the (not-so) random priming used to keep your reads on your tile. Thermodynamically, all your reads will not hybridize as quick and as well as every other ones. This is what causes this lower Phred call.
+    * *The last bases of your read*: The longer the DNA polymerase keeps adding nucleotides, the higher is the probability that it will include wrong bases. Thus it also has higher probability to stop polymerizing. This leads to a lower Phred call. The longer your reads are, the stronger this effect will be. Usually, with 75bp long reads, your are likely to barely see this effect. With 250bp long reads, the effect will be clearly present.
 
 For any other low quality values that you do not understand, please contact your bioinformatician.
 
@@ -94,9 +94,9 @@ Horizontally (a.k.a the x axis), you have the position in the read in base pairs
 
 Usually, in RNA-Seq, you will see two/three strange things:
 
-* *The first ten to fifteen bases on the read*: This is due to the (not-so) random priming used to keep your reads on your tile. Thermodynamically, all your reads will not hybridize as quick and as well as every other ones. You can see the sequence that was Thermodynamically selected during the sequencing process.
-* *There is a higher proportion of As in the end of my reads*: Hooray! This is an artifact of Poly-A selection in RNA-Seq.
-* *There is a higher proportion of Gs in the end of my reads*: Hooray! This is an artifact due to too short reads, leading the sequencer to add Gs. When it does not receive signal, sequencers usually add Gs.
+    * *The first ten to fifteen bases on the read*: This is due to the (not-so) random priming used to keep your reads on your tile. Thermodynamically, all your reads will not hybridize as quick and as well as every other ones. You can see the sequence that was Thermodynamically selected during the sequencing process.
+    * *There is a higher proportion of As in the end of my reads*: Hooray! This is an artifact of Poly-A selection in RNA-Seq.
+    * *There is a higher proportion of Gs in the end of my reads*: Hooray! This is an artifact due to too short reads, leading the sequencer to add Gs. When it does not receive signal, sequencers usually add Gs.
 
 Those three bias are perfectly fair in RNA-Seq and do not lead to errors when taken into account by your bioinformatician.
 
@@ -134,7 +134,7 @@ In RNA-Seq, we do want duplicated sequences, as the protocol is quantitative.
 
 This is a table giving the list of over-represented sequences and their proportion. Feel free to [blast](https://en.wikipedia.org/wiki/BLAST_(biotechnology)) these sequences on NCBI.
 
-The less overrepresented sequences, the better. However, this is usually not problematic in RNA-Seq, as long as it expected by the protocol.
+The less over-represented sequences, the better. However, this is usually not problematic in RNA-Seq, as long as it expected by the protocol.
 
 ### Adapter Content
 
@@ -204,14 +204,14 @@ From [Salmon documentation](https://salmon.readthedocs.io/en/latest/library_type
 
 There are numerous library preparation protocols for RNA-seq that result in sequencing reads with different characteristics. For example, reads can be single end (only one side of a fragment is recorded as a read) or paired-end (reads are generated from both ends of a fragment). Further, the sequencing reads themselves may be un-stranded or strand-specific. Finally, paired-end protocols will have a specified relative orientation.
 
-* I = inward
-* O = outward
-* M = matching
-* S = stranded
-* U = un-stranded
-* F = read 1 (or single-end read) comes from the forward strand
-* R = read 1 (or single-end read) comes from the reverse strand
-* A = Automatic detection
+    * I = inward
+    * O = outward
+    * M = matching
+    * S = stranded
+    * U = un-stranded
+    * F = read 1 (or single-end read) comes from the forward strand
+    * R = read 1 (or single-end read) comes from the reverse strand
+    * A = Automatic detection
 
 ## What is mapping validation in Salmon ?
 
@@ -258,21 +258,21 @@ In order to compare two values, the have to refer to the same scale. It is the v
 
 Here, in RNA-Seq, we have similar issues. The main issues are:
 
-1. There is not the very same amount of biological material in all sequenced samples
-1. Longer genes take longer time to be replicated, they will have fewer reads
+    1. There is not the very same amount of biological material in all sequenced samples
+    1. Longer genes take longer time to be replicated, they will have fewer reads
 
 RPM (Reads per Milion), only solved the first issue described above. To compute your RPM, you have to:
 
-1. Count up the total reads in a sample and divide that number by 1,000,000 – this is our “per million” scaling factor.
-1. Divide the read counts by the “per million” scaling factor. This normalizes for sequencing depth, giving you reads per million (RPM)
+    1. Count up the total reads in a sample and divide that number by 1,000,000 – this is our “per million” scaling factor.
+    1. Divide the read counts by the “per million” scaling factor. This normalizes for sequencing depth, giving you reads per million (RPM)
 
 This metric has quickly been deprecated, yet many teams around the world still uses it, ignoring elementary PCR bias.
 
 The idea was then to correct the read count by the gene length. There, the RPKM (Read Per Kilobase per Million) was born. Here’s how you do it for RPKM:
 
-1. Count up the total reads in a sample and divide that number by 1,000,000 – this is our “per million” scaling factor.
-1. Divide the read counts by the “per million” scaling factor. This normalizes for sequencing depth, giving you reads per million (RPM)
-1. Divide the RPM values by the length of the gene, in kilobases. This gives you RPKM.
+    1. Count up the total reads in a sample and divide that number by 1,000,000 – this is our “per million” scaling factor.
+    1. Divide the read counts by the “per million” scaling factor. This normalizes for sequencing depth, giving you reads per million (RPM)
+    1. Divide the RPM values by the length of the gene, in kilobases. This gives you RPKM.
 
 Applied to Paired-end sequencing, this normalisation relies not on read-counts anymore, but on a pair-of-read counts. A pair of reads is called a fragment. There, the FPKM (Fragment Per Kilobase per Million) was born.
 
@@ -280,9 +280,9 @@ With RPKM or FPKM, the sum of normalized reads in each sample can be different. 
 
 Finally, TPM (Transcript Per Million), just switches two steps of the FPKM method, but solves the two issues presented at the beginning of this section. Here’s how you calculate TPM:
 
-1. Divide the read counts by the length of each gene in kilobases. This gives you reads per kilobase (RPK).
-1. Count up all the RPK values in a sample and divide this number by 1,000,000. This is your “per million” scaling factor.
-1. Divide the RPK values by the “per million” scaling factor. This gives you TPM.
+    1. Divide the read counts by the length of each gene in kilobases. This gives you reads per kilobase (RPK).
+    1. Count up all the RPK values in a sample and divide this number by 1,000,000. This is your “per million” scaling factor.
+    1. Divide the RPK values by the “per million” scaling factor. This gives you TPM.
 
 [Kanitz et al.](file:///home/tdayris/Documents/Projects/B17_FROL/Treatment_modif/report.html#NormalArticle1), and [Dillies et al.](file:///home/tdayris/Documents/Projects/B17_FROL/Treatment_modif/report.html#NormalArticle2) compares various methods of normalization including RPKM and TPM. If you persist in willing to use FPKM over TPM, you are doing things wrong when you compare two samples. Yet, you can use FPKM to compare two genes in one sample.
 

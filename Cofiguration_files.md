@@ -2,10 +2,16 @@
 
 Two configuration files are required for this pipeline:
 
-- `config.yaml` contains command line arguments, reference paths, and system options. This is a [yaml](https://en.wikipedia.org/wiki/YAML) file.
-- `design.tsv` contains sample's identifiers and paths.
+    - `config.yaml` contains command line arguments, reference paths, and system options. This is a [yaml](https://en.wikipedia.org/wiki/YAML) file.
+    - `design.tsv` contains sample's identifiers and paths.
 
-We suggest that you use provided scripts to build them, and then modify them if needed. Most of the time, these scripts will be enough for you. However, if you want to, you can build them manually: every single part of these files are described below.
+We suggest that you use provided scripts to build configuration files, and then modify them if needed. Most of the time, these scripts will be enough for you.
+Just look at:
+
+    - `prepare_config.py`
+    - `prepare_design.py`
+
+However, if you want to, you can build them manually: every single part of these files are described below.
 
 ## Automatic configuration building
 
@@ -121,13 +127,13 @@ This is a [TSV](https://en.wikipedia.org/wiki/Tab-separated_values) file describ
 
 It must contain the following columns:
 
-* Sample_id: the name of each samples
-* Upstream_file: path to the upstream fastq file
+    * Sample_id: the name of each samples
+    * Upstream_file: path to the upstream fastq file
 
 The optional columns are:
 
-* Downstream_file: path to downstream fastq files (usually your R2 in paired-end libraries)
-* Any other information
+    * Downstream_file: path to downstream fastq files (usually your R2 in paired-end libraries)
+    * Any other information
 
 
 An paired-end miniamal-example would be:

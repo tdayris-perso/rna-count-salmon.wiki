@@ -23,8 +23,10 @@ make aggregation-tests
 The smoke tests are used for continuous integration, just go within the tests sub-directory and run:
 
 ```{sh}
-make conda-tests
-make ci-tests
+make conda-tests                    # To test conda installer
+make test-conda-report.html         # To test pipeline
+make test-no-gtf-report.html        # To test pipeline withour GTF
+make test-singularity-report.html   # To test pipeline within singularity
 ```
 
 ## CI
