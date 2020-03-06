@@ -19,106 +19,105 @@ However, if you want to, you can build them manually: every single part of these
 
 Use `prepare_config.py` located in the folder `scripts` to automatically build the `config.yaml` file. It is a command line interfaced python 3 script, which you'll be able to run as soon as you activated the provided conda environment.
 
-```{sh}
-# Activate conda environment
-conda activate rna-count-salmon
 
-# Get help about command line arguments
-python3 /path/to/rna-count-salmon/scripts/prepare_config.py -h
-```
+    # Activate conda environment
+    conda activate rna-count-salmon
+
+    # Get help about command line arguments
+    python3 /path/to/rna-count-salmon/scripts/prepare_config.py -h
 
 Please find below some usage examples:
 
-```{sh}
-# Whole pipeline
-python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa
 
-# No quality controls, only quantification
-python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa --no-fastqc --no-multiqc
+    # Whole pipeline
+    python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa
 
-# Whole pipeline, verbose mode activated
-python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa -v
-```
+    # No quality controls, only quantification
+    python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa --no-fastqc --no-multiqc
+
+    # Whole pipeline, verbose mode activated
+    python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa -v
+
 
 ### `design.tsv`
 
 Use `prepare_design.py` located in the folder `scripts` to automatically build the `design.tsv` file. It is a command line interfaced python 3 script, which you'll be able to run as soon as you activated the provided conda environment.
 
-```{sh}
-# Activate conda environment
-conda activate rna-count-salmon
 
-# Get help about command line arguments
-python3 /path/to/rna-count-salmon/scripts/prepare_design.py -h
-```
+    # Activate conda environment
+    conda activate rna-count-salmon
+
+    # Get help about command line arguments
+    python3 /path/to/rna-count-salmon/scripts/prepare_design.py -h
+
 
 Please find below some usage examples:
 
-```{sh}
-# Single ended reads example:
-python3.7 /path/to/rna-count-salmon/scripts/prepare_design.py tests/reads --single
 
-# Paired-end libary example:
-python3.7 /path/to/rna-count-salmon/scripts/prepare_design.py tests/reads
+    # Single ended reads example:
+    python3.7 /path/to/rna-count-salmon/scripts/prepare_design.py tests/reads --single
 
-# Search in fastq files sub-directories:
-python3.7 /path/to/rna-count-salmon/scripts/prepare_design.py tests --recursive
-```
+    # Paired-end libary example:
+    python3.7 /path/to/rna-count-salmon/scripts/prepare_design.py tests/reads
+
+    # Search in fastq files sub-directories:
+    python3.7 /path/to/rna-count-salmon/scripts/prepare_design.py tests --recursive
+
 
 ## Detailed content of the `config.yaml`
 
 This is a [yaml](https://en.wikipedia.org/wiki/YAML) file. The following keys are required (in any order):
 
-```{yaml}
-# As simple key: value
-design: /path/to/design_file.tsv (string)
-workdir: /path/to/workdir (string)
-threads: maximum number of threads (integer)
-singularity_docker_image: name of a docker/singularity image (string)
-# As key: list of values
-cold_storage:
-  - /path/to/cold_storage1 (string)
-  - /path/to/cold_storage2 (string)
-  ...
-# As key: key: value
-ref
-  fasta: /path/to/fasta_file.fa (string)
-  gtf: /path/to/gtf_file.gtf (string)
-params:
-  copy_extra:[ extra parameters](https://ss64.com/bash/cp.html) for bash `cp` (string)
-  libType: Salmon's [library type](https://salmon.readthedocs.io/en/latest/library_type.html)
-  salmon_index_extra: salmon index [optional parameters](https://salmon.readthedocs.io/en/latest/salmon.html#preparing-transcriptome-indices-mapping-based-mode) (string)
-  salmon_quant_extra: salmon quant [optional parameters](https://salmon.readthedocs.io/en/latest/salmon.html#quantifying-in-mapping-based-mode) (string)
-workflow
-  fastqc: weather to run fastqc or not (boolean)
-  multiqc: weather to run multiqc or not (boolean)
-  aggregate: weather to aggregate counts of all samples into a single table (boolean)
-```
+
+    # As simple key: value
+    design: /path/to/design_file.tsv (string)
+    workdir: /path/to/workdir (string)
+    threads: maximum number of threads (integer)
+    singularity_docker_image: name of a docker/singularity image (string)
+    # As key: list of values
+    cold_storage:
+      - /path/to/cold_storage1 (string)
+      - /path/to/cold_storage2 (string)
+      ...
+    # As key: key: value
+    ref
+      fasta: /path/to/fasta_file.fa (string)
+      gtf: /path/to/gtf_file.gtf (string)
+    params:
+      copy_extra:extra parameters for bash `cp` (string)
+      libType: Salmon's library type
+      salmon_index_extra: salmon index optional parameters (string)
+      salmon_quant_extra: salmon quant optional parameters (string)
+    workflow
+      fastqc: weather to run fastqc or not (boolean)
+      multiqc: weather to run multiqc or not (boolean)
+      aggregate: weather to aggregate counts of all samples into a single table (boolean)
+
 
 A complete config.yaml file would look like this:
 
-```{yaml}
-design: design.tsv
-workdir: .
-threads: 1
-singularity_docker_image: docker://continuumio/miniconda3:4.4.10
-cold_storage:
-  - /media
-ref:
-  fasta: /path/to/genome/sequence.fa
-  gtf: /path/to/genome/annotaton.gtf
-workflow:
-  fastqc: true
-  multiqc: true
-  aggregate: true
-params:
-  copy_extra: --parents --verbose
-  libType: ISF
-  salmon_index_extra: \-\-kmerLen 5
-  salmon_quant_extra: \-\-noBiasLengthThreshold \-\-minAssignedFrags 1 \-\-noEffectiveLengthCorrection
-    \-\-noLengthCorrection \-\-fasterMapping \-\-noFragLengthDist \-\-allowDovetail
-    \-\-numPreAuxModelSamples 0 \-\-numAuxModelSamples 0
-```
+
+    design: design.tsv
+    workdir: .
+    threads: 1
+    singularity_docker_image: docker://continuumio/miniconda3:4.4.10
+    cold_storage:
+      - /media
+    ref:
+      fasta: /path/to/genome/sequence.fa
+      gtf: /path/to/genome/annotaton.gtf
+    workflow:
+      fastqc: true
+      multiqc: true
+      aggregate: true
+    params:
+      copy_extra: --parents --verbose
+      libType: ISF
+      salmon_index_extra: \-\-kmerLen 5
+      salmon_quant_extra: \-\-noBiasLengthThreshold \-\-minAssignedFrags 1 \-\-noEffectiveLengthCorrection
+        \-\-noLengthCorrection \-\-fasterMapping \-\-noFragLengthDist \-\-allowDovetail
+        \-\-numPreAuxModelSamples 0 \-\-numAuxModelSamples 0
+
 
 ## Detailed content of the `design.tsv`
 
