@@ -30,13 +30,13 @@ Please find below some usage examples:
 
 
     # Whole pipeline
-    python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa
+    python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa /path/to/file.gtf
 
     # No quality controls, only quantification
-    python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa --no-fastqc --no-multiqc
+    python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa /path/to/file.gtf --no-fastqc --no-multiqc
 
     # Whole pipeline, verbose mode activated
-    python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa -v
+    python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa /path/to/file.gtf -v
 
 
 ### `design.tsv`
@@ -65,6 +65,8 @@ Please find below some usage examples:
 
 
 ## Detailed content of the `config.yaml`
+
+Note: Since version 1.7, GTF is required.
 
 This is a [yaml](https://en.wikipedia.org/wiki/YAML) file. The following keys are required (in any order):
 
