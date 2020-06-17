@@ -2,7 +2,7 @@
 
 ## Unit testing
 
-Scripts embedded within this pipeline can be tested with `pytest`. Go within the tests sub-directory and run:
+Scripts embedded within this pipeline can be tested with `make` and `pytest`.
 
 ```{sh}
 make all-unit-tests
