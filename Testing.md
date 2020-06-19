@@ -10,7 +10,7 @@ make all-unit-tests
 
 ## Smoke testing
 
-The smoke tests are used for continuous integration, just go within the tests sub-directory and run:
+The smoke tests are used for continuous integration, just run:
 
 ```{sh}
 make conda-tests                    # To test conda installer
