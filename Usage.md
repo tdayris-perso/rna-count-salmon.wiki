@@ -25,7 +25,7 @@ snakemake --use-conda --singularity
 I won't detail more of the Snakemake possibilities, please see [their documentation](https://snakemake.readthedocs.io/en/stable/executable.html). However, many users like the following:
 
 ```{sh}
-snakemake --use-conda --singularity --reason --printshellcmds
+snakemake --use-conda --use-singularity --reason --printshellcmds
 ```
 
 With these supplementary arguments, you will have the executed command lines printed to your STDOUT, and each rule will give you the reason why it is being executed. Nice, isn't it ?
