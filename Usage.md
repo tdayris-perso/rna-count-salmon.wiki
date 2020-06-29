@@ -19,7 +19,7 @@ snakemake --use-conda
 And if you want to be sure that your OS is not interfering with your run, then use:
 
 ```{sh}
-snakemake --use-conda --singularity
+snakemake --use-conda --use-singularity
 ```
 
 I won't detail more of the Snakemake possibilities, please see [their documentation](https://snakemake.readthedocs.io/en/stable/executable.html). However, many users like the following:
@@ -35,7 +35,7 @@ With these supplementary arguments, you will have the executed command lines pri
 In addition to the previous arguments, one might want to use this pipeline on a PBS Torque cluster.
 
 ```{sh}
-snakemake --cluster " qsub -l walltime=00:{resources.time_min}:00,nodes=1:ppn={threads},mem={resources.mem_mb}mb -V " --use-conda --singularity --reason --printshellcmds --jobs 20  --restart-times 3
+snakemake --cluster " qsub -l walltime=00:{resources.time_min}:00,nodes=1:ppn={threads},mem={resources.mem_mb}mb -V " --use-conda --use-singularity --reason --printshellcmds --jobs 20  --restart-times 3
 ```
 
 ## Slurm
@@ -43,7 +43,7 @@ snakemake --cluster " qsub -l walltime=00:{resources.time_min}:00,nodes=1:ppn={t
 In addition to the previous arguments, one might want to use this pipeline on a Slurm cluster.
 
 ```{sh}
-snakemake --cluster " sbatch --mem={resources.mem_mb}M --cpus-per-task={threads} --time={resources.time_min} " --use-conda --singularity --reason --printshellcmds --jobs 20  --restart-times 3
+snakemake --cluster " sbatch --mem={resources.mem_mb}M --cpus-per-task={threads} --time={resources.time_min} " --use-conda --use-singularity --reason --printshellcmds --jobs 20  --restart-times 3
 ```
 
 ## Profiles
