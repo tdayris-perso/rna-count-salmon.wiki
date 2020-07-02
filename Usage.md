@@ -53,3 +53,13 @@ Use the Snakemake profiles if you have one that suits you:
 ```{sh}
 snakemake --profile <your_profile>
 ```
+
+
+## Report
+
+This pipeline provides detailed report through the [snakemake reporting](https://snakemake.readthedocs.io/en/stable/snakefiles/reporting.html#reports) argument:
+
+
+```{sh}
+snakemake <previous arguments> --report <your_profile>.html
+```
