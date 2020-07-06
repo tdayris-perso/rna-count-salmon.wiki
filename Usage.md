@@ -54,6 +54,20 @@ Use the Snakemake profiles if you have one that suits you:
 snakemake --profile <your_profile>
 ```
 
+If you're member of the Gustave Roussy Institute, then you can use the profile shipped with this pipeline:
+
+```{sh}
+snakemake --profile .igr/profile/slurm
+```
+
+This runs the following command:
+
+```{sh}
+snakemake --restart-times 3 --jobscript slurm-jobscript.sh --cluster slurm-submit.py --cluster-status slurm-status.py --max-jobs-per-second 1 --max-status-checks-per-second 10 --local-cores 1 --jobs 30 --keep-going --reason --printshellcmds --jobname "{name}.{jobid}.snakejob.sh" --use-conda --conda-prefix /mnt/beegfs/pipelines/rna-count-salmon/conda
+```
+
+Which is, indeed, much longer. It also select the right queue among the set of cluster job queues available on IGR's flamingo.
+
 
 ## Report
 
