@@ -8,8 +8,8 @@ Two configuration files are required for this pipeline:
 We suggest that you use provided scripts to build configuration files, and then modify them if needed. Most of the time, these scripts will be enough for you.
 Just look at:
 
-    - `prepare_config.py`
-    - `prepare_design.py`
+    - `rna-count-salmon.py config`
+    - `rna-count-salmon.py design`
 
 However, if you want to, you can build them manually: every single part of these files are described below.
 
@@ -17,51 +17,51 @@ However, if you want to, you can build them manually: every single part of these
 
 ### `config.yaml`
 
-Use `prepare_config.py` located in the folder `scripts` to automatically build the `config.yaml` file. It is a command line interfaced python 3 script, which you'll be able to run as soon as you activated the provided conda environment.
+Use `rna-count-salmon.py config` located in the root folder to automatically build the `config.yaml` file. It is a command line interfaced python 3 script, which you'll be able to run as soon as you activated the provided conda environment.
 
 
     # Activate conda environment
     conda activate rna-count-salmon
 
     # Get help about command line arguments
-    python3 /path/to/rna-count-salmon/scripts/prepare_config.py -h
+    python3 /path/to/rna-count-salmon/rna-count-salmon.py config -h
 
 Please find below some usage examples:
 
 
     # Whole pipeline
-    python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa /path/to/file.gtf
+    python3.7 /path/to/rna-count-salmon/scripts/rna-count-salmon.py config /path/to/fasta_file.fa /path/to/file.gtf
 
     # No quality controls, only quantification
-    python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa /path/to/file.gtf --no-fastqc --no-multiqc
+    python3.7 /path/to/rna-count-salmon/scripts/rna-count-salmon.py config /path/to/fasta_file.fa /path/to/file.gtf --no-fastqc --no-multiqc
 
     # Whole pipeline, verbose mode activated
-    python3.7 /path/to/rna-count-salmon/scripts/prepare_config.py /path/to/fasta_file.fa /path/to/file.gtf -v
+    python3.7 /path/to/rna-count-salmon/scripts/rna-count-salmon.py config /path/to/fasta_file.fa /path/to/file.gtf -v
 
 
 ### `design.tsv`
 
-Use `prepare_design.py` located in the folder `scripts` to automatically build the `design.tsv` file. It is a command line interfaced python 3 script, which you'll be able to run as soon as you activated the provided conda environment.
+Use `rna-count-salmon.py design` located in the root folder to automatically build the `design.tsv` file. It is a command line interfaced python 3 script, which you'll be able to run as soon as you activated the provided conda environment.
 
 
     # Activate conda environment
     conda activate rna-count-salmon
 
     # Get help about command line arguments
-    python3 /path/to/rna-count-salmon/scripts/prepare_design.py -h
+    python3 /path/to/rna-count-salmon/rna-count-salmon.py design -h
 
 
 Please find below some usage examples:
 
 
     # Single ended reads example:
-    python3.7 /path/to/rna-count-salmon/scripts/prepare_design.py tests/reads --single
+    python3.7 /path/to/rna-count-salmon/rna-count-salmon.py design tests/reads --single
 
     # Paired-end libary example:
-    python3.7 /path/to/rna-count-salmon/scripts/prepare_design.py tests/reads
+    python3.7 /path/to/rna-count-salmon/rna-count-salmon.py design tests/reads
 
     # Search in fastq files sub-directories:
-    python3.7 /path/to/rna-count-salmon/scripts/prepare_design.py tests --recursive
+    python3.7 /path/to/rna-count-salmon/rna-count-salmon.py design tests --recursive
 
 
 ## Detailed content of the `config.yaml`

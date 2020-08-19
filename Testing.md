@@ -1,5 +1,7 @@
 # Testing
 
+Testing is available in manual installation only. Clone the github repository to have access to the testing suite.
+
 ## Unit testing
 
 Scripts embedded within this pipeline can be tested with `make` and `pytest`.
