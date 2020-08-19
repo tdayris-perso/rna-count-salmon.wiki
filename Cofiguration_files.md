@@ -24,19 +24,19 @@ Use `rna-count-salmon.py config` located in the root folder to automatically bui
     conda activate rna-count-salmon
 
     # Get help about command line arguments
-    python3 /path/to/rna-count-salmon/rna-count-salmon.py config -h
+    rna-count-salmon.py config -h
 
 Please find below some usage examples:
 
 
     # Whole pipeline
-    python3.7 /path/to/rna-count-salmon/scripts/rna-count-salmon.py config /path/to/fasta_file.fa /path/to/file.gtf
+    rna-count-salmon.py config /path/to/fasta_file.fa /path/to/file.gtf
 
     # No quality controls, only quantification
-    python3.7 /path/to/rna-count-salmon/scripts/rna-count-salmon.py config /path/to/fasta_file.fa /path/to/file.gtf --no-fastqc --no-multiqc
+    rna-count-salmon.py config /path/to/fasta_file.fa /path/to/file.gtf --no-fastqc --no-multiqc
 
     # Whole pipeline, verbose mode activated
-    python3.7 /path/to/rna-count-salmon/scripts/rna-count-salmon.py config /path/to/fasta_file.fa /path/to/file.gtf -v
+    rna-count-salmon.py config /path/to/fasta_file.fa /path/to/file.gtf -v
 
 
 ### `design.tsv`
@@ -48,20 +48,20 @@ Use `rna-count-salmon.py design` located in the root folder to automatically bui
     conda activate rna-count-salmon
 
     # Get help about command line arguments
-    python3 /path/to/rna-count-salmon/rna-count-salmon.py design -h
+    rna-count-salmon.py design -h
 
 
 Please find below some usage examples:
 
 
     # Single ended reads example:
-    python3.7 /path/to/rna-count-salmon/rna-count-salmon.py design tests/reads --single
+    rna-count-salmon.py design tests/reads --single
 
     # Paired-end libary example:
-    python3.7 /path/to/rna-count-salmon/rna-count-salmon.py design tests/reads
+    rna-count-salmon.py design tests/reads
 
     # Search in fastq files sub-directories:
-    python3.7 /path/to/rna-count-salmon/rna-count-salmon.py design tests --recursive
+    rna-count-salmon.py design tests --recursive
 
 
 ## Detailed content of the `config.yaml`

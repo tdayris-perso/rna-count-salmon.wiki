@@ -14,6 +14,10 @@ You should not. I am very happy to improve myself, this code, and to help you ge
 
 You can open an issue, or fork this git repository, and make your own path. You are likely to have very good reasons to do so. Who knows, maybe you'll make a pull request?
 
+## I cannot find the script `rna-count-salmon.py`. Where is it?
+
+If you used `pip` to install the pipeline, then you should not have to provide any path to the `rna-count-salmon.py` script. Else, then you will find it at the root of the cloned github directory.
+
 # Frequently asked questions by my fellow biologists on this pipeline
 
 ## Understand FastQC content:

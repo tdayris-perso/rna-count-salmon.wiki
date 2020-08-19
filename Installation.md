@@ -1,4 +1,17 @@
-# Installation
+# Automated Installation
+
+## Pypi
+
+You can simply install rna-count-salmon pipeline with the following command line:
+
+```{sh}
+python3 -m pip install rna-count-salmon
+```
+If you use this installation method, the `rna-count-salmon.py` script will be callable from anywhere on your system.
+
+# Manual installation
+
+If you use this installation method, the `rna-count-salmon.py` script will require an absolute path to source to work.
 
 ## Install conda
 
