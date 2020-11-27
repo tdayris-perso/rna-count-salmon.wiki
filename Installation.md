@@ -1,17 +1,18 @@
-# Automated Installation
+# Installation on Flamingo, the GR's computing cluster
 
-## Pypi
+No installation is required. Everything is shipped, cloned, downloaded and pre-indexed for you.
 
-You can simply install rna-count-salmon pipeline with the following command line:
+However, you might have noticed that we do not have any common conda repository that is both shareable and up-to-date. Do not worry, the following command line is THE ONLY ONE you will have to do to make this pipeline ready on Flamingo:
 
 ```{sh}
-python3 -m pip install rna-count-salmon
+conda env create -f /mnt/beegfs/pipelines/rna-count-salmon/pipeline/rna-count-salmon/envs/workflow_flamingo.yaml
 ```
-If you use this installation method, the `rna-count-salmon.py` script will be callable from anywhere on your system.
 
-# Manual installation
+Yep, that's it! You're done with all installation and setup! Go directly to the page explaining how to use the rna-count-salmon pipeline!
 
-If you use this installation method, the `rna-count-salmon.py` script will require an absolute path to source to work.
+You won't have to run this line anymore.
+
+# Manual installation on your local machine
 
 ## Install conda
 
@@ -28,9 +29,10 @@ wget https://repo.anaconda.com/archive/Anaconda3-2019.03-Linux-x86_64.sh
 
 # Run the installer
 bash ~/Downloads/Anaconda3-2019.03-Linux-x86_64.sh
+conda update conda
 ```
 
-You can alternatively try the script: `setup.sh` within the `.circleci ` directory, by typing `bash .circleci/setup.sh`. But remember, this is provided for machine without either conda, nor miniconda installed.
+You can alternatively try the script: `setup.sh` within the `.git ` directory, by typing `bash .git/workflow/setup.sh`. But remember, this is provided for machine without neither conda, nor miniconda installed.
 
 
 ## Clone this workflow
@@ -43,15 +45,19 @@ Here we go:
 git clone https://github.com/tdayris-perso/rna-count-salmon.git
 ```
 
+## Edit environment variables in the workflow_local.yaml
+
+Have a look at the `envs/workflow_local.yaml` file and edit the section: `variables` at your convenience. These variable must point to absolute paths, without any bashism nor variable reference.
+
 
 ## Install Snakemake pre-requisites within Conda
 
 We are going to use Python 3.7. No other options. Forget about python 2.7, it will be dropped out of support before 2020'. In [rna-count-salmon](https://github.com/gustaveroussy/rna-count-salmon), we use [formatted strings](https://docs.python.org/3/library/stdtypes.html#printf-style-string-formatting) available at python 3.6. It is not excluded that further development will include python 3.7 exclusive behaviors. Go for latest python !
 
-A [yaml]() description of all dependencies is embedded with this work flow under `envs/workflow.yaml`. Install all dependencies with:
+A [yaml](https://en.wikipedia.org/wiki/YAML) description of all dependencies is embedded with this work flow under `envs/workflow_local.yaml`. Install all dependencies with:
 
 ```{sh}
-conda env create --file envs/workflow.yaml
+conda env create --file envs/workflow_local.yaml
 ```
 
 In which `python`, `datrie`, `snakemake`, `pandas` and `git` are non-optional and essential. `Pytest`, is used to perform unit-testing. Finally, `jinja2`, `pygraphviz`, `flask`, `openssl`, `zlib`, and `networkx` are here to handle dynamic snakemake's reporting.

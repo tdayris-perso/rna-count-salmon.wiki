@@ -16,8 +16,7 @@ The smoke tests are used for continuous integration, just run:
 
 ```{sh}
 make conda-tests                    # To test conda installer
-make test-conda-report.html         # To test pipeline
-make test-singularity-report.html   # To test pipeline within singularity
+make test-cli-wrapper-report.html   # To test the pipeline itself
 ```
 
 ## CI
