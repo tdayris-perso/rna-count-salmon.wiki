@@ -1,3 +1,9 @@
+# Complete black-box
+
+If you feel like installing this pipeline is too long, and you're on GR's Flamingo, then you can feel lucky. Because there is a full magic method to run this pipeline! This is called "Complete black-box".
+
+Just skip installation process. Copy/pasting one single command line can be hard. Jump on the [Complete black-box]() usage section.
+
 # Installation on Flamingo, the GR's computing cluster
 
 No installation is required. Everything is shipped, cloned, downloaded and pre-indexed for you.
