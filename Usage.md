@@ -4,14 +4,14 @@ Use: `bash /path/to/rna-count-salmon/run.sh`. You'll see, it's magic.
 On GR's Flamingo, just copy paste:
 
 ```{sh}
-bash /mnt/beegfs/pipelines/rna-count-salmon/pipeline/rna-count-salmon/run.sh
+bash -i /mnt/beegfs/pipelines/rna-count-salmon/pipeline/rna-count-salmon/run.sh
 ```
 
 Wow! Such a pipeline! Many time to wait! Good time for a coffee break!
 
 # Automatic (Gencode's GRCh38)
 
-You have red and followed the one-line-for-all command, and have a dedicated environment for this pipeline. We want to activate it, and launch the analysis.
+You have red and followed the one-line-for-all installation command, and have a dedicated environment for this pipeline. We want to activate it, and launch the analysis.
 
 You have your reads in a directory (whatever its name is) within your current working directory ? You want to count your reads over GRCh38 from Gencode ? You're ready for the *grand tour*!
 

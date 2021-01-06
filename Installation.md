@@ -38,7 +38,7 @@ bash ~/Downloads/Anaconda3-2019.03-Linux-x86_64.sh
 conda update conda
 ```
 
-You can alternatively try the script: `setup.sh` within the `.git ` directory, by typing `bash .git/workflow/setup.sh`. But remember, this is provided for machine without neither conda, nor miniconda installed.
+You can alternatively try the script: `setup.sh` within the `.git ` directory, by typing `bash .github/workflow/setup.sh`. But remember, this is provided for machine without neither conda, nor miniconda installed.
 
 
 ## Clone this workflow
@@ -58,14 +58,16 @@ Have a look at the `envs/workflow_local.yaml` file and edit the section: `variab
 
 ## Install Snakemake pre-requisites within Conda
 
-We are going to use Python 3.7. No other options. Forget about python 2.7, it will be dropped out of support before 2020'. In [rna-count-salmon](https://github.com/gustaveroussy/rna-count-salmon), we use [formatted strings](https://docs.python.org/3/library/stdtypes.html#printf-style-string-formatting) available at python 3.6. It is not excluded that further development will include python 3.7 exclusive behaviors. Go for latest python !
+We are going to use Python 3.8. No other options. Forget about python 2.7, it will be dropped out of support before 2020'. In [rna-count-salmon](https://github.com/gustaveroussy/rna-count-salmon), we use [formatted strings](https://docs.python.org/3/library/stdtypes.html#printf-style-string-formatting) available at python 3.6. It is not excluded that further development will include python 3.9 exclusive behaviors. Go for latest python !
 
-A [yaml](https://en.wikipedia.org/wiki/YAML) description of all dependencies is embedded with this work flow under `envs/workflow_local.yaml`. Install all dependencies with:
+A [yaml](https://en.wikipedia.org/wiki/YAML) description of all dependencies is embedded with this work flow under `envs/workflow_local.yaml`. **Edit this file with expected paths.**
+
+Install all dependencies with:
 
 ```{sh}
 conda env create --file envs/workflow_local.yaml
 ```
 
-In which `python`, `datrie`, `snakemake`, `pandas` and `git` are non-optional and essential. `Pytest`, is used to perform unit-testing. Finally, `jinja2`, `pygraphviz`, `flask`, `openssl`, `zlib`, and `networkx` are here to handle dynamic snakemake's reporting.
+In which `python`, `datrie`, `snakemake`, `pandas`, `singularity` and `git` are non-optional and essential. `Pytest`, is used to perform unit-testing. Then, `jinja2`, `pygraphviz`, `flask`, `openssl`, `zlib`, and `networkx` are here to handle dynamic snakemake's reporting. `ipython`, `bashlex`, `black` are here for development purpose and file edition.
 
 Every single time you will use this pipeline, you have to activate that conda environment. The activation command will not be repeated everywhere in this wiki, so please, don't forget it!
