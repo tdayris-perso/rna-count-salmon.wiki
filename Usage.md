@@ -33,7 +33,7 @@ conda activate rna-count-salmon
 FASTA="/path/to/sequence.fasta"
 GTF="/path/to/annotation.gtf"
 export FASTA GTF
-python3 ${RNA_COUNT_LAUNCHER} flamingo /path/to/reads/directory/
+python3 ${RNA_COUNT_LAUNCHER} flamingo --fastqdir /path/to/reads/directory/
 ```
 
 You made it!
