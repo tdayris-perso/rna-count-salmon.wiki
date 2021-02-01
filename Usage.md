@@ -17,7 +17,7 @@ You have your reads in a directory (whatever its name is) within your current wo
 
 ```{sh}
 conda activate rna-count-salmon
-python3 ${RNA_COUNT_LAUNCHER} flamingo /path/to/reads/directory/
+python3 ${RNA_COUNT_LAUNCHER} flamingo --fastqdir /path/to/reads/directory/
 ```
 
 Yes dear, that's all. You wanted a single-line launcher ? You have it.
